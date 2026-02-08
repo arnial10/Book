@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Book Tracker</title>
+        <link rel="stylesheet" href="./style.css"/>
+    </head>
+    <body>
+        <div class="container">
+            <header class="header">
+                <h1>Book Tracker</h1>
+                <p class="sub">Busca libros en Google Books, completa el formulario y guárdalos con estado <b>Pending</b>. Luego puedes marcarlos como <b>Read</b> o eliminarlos.</p></p>
+            </header>
+
+            <section class="card">
+                <h2>Búsqueda</h2>
+                <div class="row">
+                    <input id="searchInput" type="text" placeholder="Busca por título, autor, ISBN" autocomplete="off"/>
+                    <button id="searchBtn">Buscar</button>
+                </div>
+                <div class="hint">Consejo: escribe al mennos 2-3 palabras para obtener mejor resultado</div>
+                <div id="searchStatus" class="status" aria-live="polite"></div>
+                <ul id="resultsList"></ul>
+            </section>
+            <section class="card">
+                <h2>Registro</h2>
+                <div id="fromError" class="alert error" role="alert" hidden></div>
+                <div id="fromOk" class="alert ok" role="status" hidden></div>
+                <form id="bookForm">
+                    <div class="grid">
+                        <label>
+                            ISBN
+                            <input id="isbn" type="text" placeholder="ISBN" />
+                        </label>
+                        <label>
+                            Año de publicació
+                            <input id="year" type="text"  placeholder="Ej 2025"/>
+                            <span class="small">Debe ser un número y no mas grande que 2026.</span>
+                        </label>
+                        <label  class="full">
+                            Título <span class="req">*</span>
+                            <input id="title" type="text" placeholder="Título del libro" />
+                        </label>
+                        <label  class="full">
+                            Autor <span class="req">*</span>
+                            <input id="author" type="text" placeholder="Autor/es">
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="saveBtn">Guardar (Pendiente)</button>
+                        <button type="button" id="clearBtn" class="secondary">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+            <section class="card">
+                <div class="row between">
+                    <h2>Libros Guardados</h2>
+                    <button id="refreshBtn" class="secondary">Refrescar</button>
+                </div>
+                <div id="listStatus" class="status" aria-live="polite"></div>
+                <div class="table-wrap">
+                    <table id="booksTable">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>ISBN</th>
+                                <th>Año</th>
+                                <th>Estado</th>
+                                <th class="right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <script src="./app.js"></script>
+    </body>
+</html>
